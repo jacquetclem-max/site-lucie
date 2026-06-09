@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pour toi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,700;0,900;1,300;1,700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0D0D0D;
+  --surface: #141414;
+  --border: #2a2a2a;
+  --fluo: #E8F53A;
+  --text: #F0F0F0;
+  --muted: #5A5A5A;
+  --danger: #FF3B30;
+}
+
+html, body {
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100svh;
+  padding: 1.25rem;
+}
+
+/* ── LANDING ── */
+#landing {
+  width: 100%;
+  max-width: 420px;
+  animation: fadeUp .5s ease both;
+}
+
+.landing-header {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: .6rem 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2.5rem;
+}
+
+.tag {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tag-fluo { color: var(--fluo); }
+
+.landing-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(3.2rem, 16vw, 5rem);
+  font-weight: 900;
+  line-height: .92;
+  text-transform: uppercase;
+  letter-spacing: -.01em;
+  margin-bottom: .5rem;
+}
+
+.landing-title em {
+  font-style: italic;
+  color: var(--fluo);
+  font-weight: 300;
+}
+
+.landing-sub {
+  font-size: .8rem;
+  color: var(--muted);
+  margin-bottom: 2.5rem;
+  letter-spacing: .04em;
+}
+
+/* mood list */
+.mood-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-top: 1px solid var(--border);
+}
+
+.mood-row {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: .9rem 0;
+  border-bottom: 1px solid var(--border);
+  background: none;
+  border-left: none;
+  border-right: none;
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  transition: background .15s, padding-left .15s;
+  width: 100%;
+  text-align: left;
+}
+
+.mood-row:hover, .mood-row:focus {
+  background: var(--surface);
+  padding-left: .75rem;
+  outline: none;
+}
+
+.mood-row:hover .mood-arrow { color: var(--fluo); }
+
+.mood-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: .7rem;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: .1em;
+  min-width: 22px;
+}
+
+.mood-emoji { font-size: 1.2rem; }
+
+.mood-label {
+  flex: 1;
+  font-size: .95rem;
+  font-weight: 400;
+}
+
+.mood-arrow {
+  font-size: .8rem;
+  color: var(--border);
+  transition: color .15s;
+}
+
+/* ── SCREENS ── */
+.screen {
+  display: none;
+  flex-direction: column;
+  width: 100%;
+  max-width: 420px;
+  animation: fadeUp .4s ease both;
+}
+
+.screen.active { display: flex; }
+
+.screen-header {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: .6rem 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-family: 'Inter', sans-serif;
+  font-size: .75rem;
+  cursor: pointer;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  transition: color .15s;
+  padding: 0;
+}
+
+.back-btn:hover { color: var(--text); }
+
+/* progress bar */
+.progress-wrap {
+  width: 100%;
+  height: 2px;
+  background: var(--border);
+  margin-bottom: 2rem;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: var(--fluo);
+  width: 0%;
+  transition: width 1.2s cubic-bezier(.4,0,.2,1);
+}
+
+/* big display title */
+.screen-display {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(2.8rem, 14vw, 4.2rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: .9;
+  letter-spacing: -.01em;
+  margin-bottom: 1.5rem;
+}
+
+.screen-display em {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--fluo);
+  display: block;
+}
+
+.screen-msg {
+  font-size: 1rem;
+  color: var(--muted);
+  line-height: 1.65;
+  font-weight: 300;
+  margin-bottom: 2rem;
+  min-height: 3rem;
+}
+
+/* separator */
+.sep {
+  width: 100%;
+  height: 1px;
+  background: var(--border);
+  margin: 1.5rem 0;
+}
+
+/* ── BUTTONS ── */
+.btn-fluo {
+  display: inline-block;
+  background: var(--fluo);
+  color: #0D0D0D;
+  border: none;
+  padding: .8rem 1.75rem;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity .15s, transform .15s;
+}
+
+.btn-fluo:hover { opacity: .85; transform: translateY(-1px); }
+
+.btn-outline {
+  display: inline-block;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: .8rem 1.75rem;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color .15s, color .15s;
+}
+
+.btn-outline:hover { border-color: var(--fluo); color: var(--fluo); }
+
+/* ── CANDLE ── */
+.candle-scene {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+}
+
+.flame-wrap {
+  margin-left: 9px;
+  position: relative;
+  width: 18px;
+  height: 28px;
+}
+
+.flame {
+  width: 18px;
+  height: 28px;
+  background: radial-gradient(ellipse at 50% 80%, #ffe44d, #ff8c00 60%, transparent 100%);
+  border-radius: 50% 50% 40% 40%;
+  animation: flicker 1.4s ease-in-out infinite alternate;
+  transition: opacity .5s;
+}
+
+.flame.out { opacity: 0; animation: none; }
+
+.candle-body {
+  width: 36px;
+  height: 70px;
+  background: linear-gradient(180deg, #eee8d8 0%, #c8bfa0 100%);
+}
+
+.candle-drip {
+  width: 6px;
+  height: 14px;
+  background: #d4ccb0;
+  margin-left: 8px;
+  margin-top: -4px;
+  border-radius: 0 0 4px 4px;
+}
+
+/* ── FLOWERS ── */
+.flowers-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 5;
+}
+
+.petal {
+  position: absolute;
+  top: -30px;
+  animation: fall linear both;
+}
+
+/* ── STARS ── */
+.stars-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 5;
+}
+
+.star {
+  position: absolute;
+  animation: starfall linear both;
+  opacity: 0;
+}
+
+/* ── PHOTO ── */
+.photo-frame {
+  width: 160px;
+  height: 160px;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+  border: 2px solid var(--fluo);
+  position: relative;
+  z-index: 10;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(20%);
+}
+
+.photo-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  background: var(--surface);
+}
+
+/* ── INSOMNIA ── */
+.time-display {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(3.5rem, 18vw, 5.5rem);
+  font-weight: 900;
+  color: var(--fluo);
+  letter-spacing: -.02em;
+  line-height: 1;
+  margin-bottom: .25rem;
+}
+
+.time-sub {
+  font-size: .75rem;
+  color: var(--muted);
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+/* ── REWARD ── */
+.reward-reveal {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.4rem;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--fluo);
+  margin: 1rem 0;
+  min-height: 2rem;
+  line-height: 1.3;
+}
+
+/* ── FLOWERS FORM ── */
+.flowers-row {
+  display: flex;
+  gap: .75rem;
+  align-items: center;
+  position: relative;
+  flex-wrap: wrap;
+}
+
+.form-fields {
+  display: none;
+  flex-direction: column;
+  gap: .65rem;
+  margin-top: 1.25rem;
+  width: 100%;
+}
+
+.form-fields.show { display: flex; }
+
+.form-fields input,
+.form-fields textarea {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: .85rem;
+  font-weight: 300;
+  padding: .75rem .9rem;
+  outline: none;
+  width: 100%;
+  transition: border-color .2s;
+}
+
+.form-fields input:focus,
+.form-fields textarea:focus { border-color: var(--fluo); }
+
+.form-fields textarea { resize: none; height: 70px; }
+
+/* no btn */
+.btn-no {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: .8rem 1.5rem;
+  cursor: pointer;
+  transition: all .1s;
+}
+
+/* insta */
+.insta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  color: var(--fluo);
+  text-decoration: none;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  border: 1px solid var(--fluo);
+  padding: .8rem 1.5rem;
+  transition: background .15s, color .15s;
+}
+
+.insta-link:hover { background: var(--fluo); color: #0D0D0D; }
+
+/* ── KEYFRAMES ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes flicker {
+  0%   { transform: scaleX(1) scaleY(1) rotate(-2deg); }
+  50%  { transform: scaleX(.88) scaleY(1.06) rotate(2deg); }
+  100% { transform: scaleX(1.06) scaleY(.94) rotate(-1deg); }
+}
+
+@keyframes fall {
+  0%   { transform: translateY(-30px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity: .2; }
+}
+
+@keyframes starfall {
+  0%   { opacity: 0; transform: translateY(-20px) scale(.5); }
+  20%  { opacity: 1; }
+  100% { opacity: 0; transform: translateY(110vh) scale(1.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, .flame { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ LANDING ═══ -->
+<div id="landing">
+  <div class="landing-header">
+    <span class="tag">Perso</span>
+    <span class="tag tag-fluo">Pour toi ↗</span>
+  </div>
+
+  <h1 class="landing-title">Comment<br>tu te <em>sens</em><br>là ?</h1>
+  <p class="landing-sub">Choisis. Le reste suit.</p>
+
+  <nav class="mood-list">
+    <button class="mood-row" onclick="show('epuisee')">
+      <span class="mood-num">01</span>
+      <span class="mood-emoji">😮‍💨</span>
+      <span class="mood-label">Épuisée</span>
+      <span class="mood-arrow">→</span>
+    </button>
+    <button class="mood-row" onclick="show('merde')">
+      <span class="mood-num">02</span>
+      <span class="mood-emoji">😶</span>
+      <span class="mood-label">Mood de merde</span>
+      <span class="mood-arrow">→</span>
+    </button>
+    <button class="mood-row" onclick="show('bonne')">
+      <span class="mood-num">03</span>
+      <span class="mood-emoji">🥰</span>
+      <span class="mood-label">Bonne humeur</span>
+      <span class="mood-arrow">→</span>
+    </button>
+    <button class="mood-row" onclick="show('insomnie')">
+      <span class="mood-num">04</span>
+      <span class="mood-emoji">🌙</span>
+      <span class="mood-label">J'arrive pas à dormir</span>
+      <span class="mood-arrow">→</span>
+    </button>
+    <button class="mood-row" onclick="show('pense')">
+      <span class="mood-num">05</span>
+      <span class="mood-emoji">🤩</span>
+      <span class="mood-label">Je pense à quelqu'un</span>
+      <span class="mood-arrow">→</span>
+    </button>
+  </nav>
+</div>
+
+<!-- ═══ SCREEN: ÉPUISÉE ═══ -->
+<div class="screen" id="screen-epuisee">
+  <div class="screen-header">
+    <button class="back-btn" onclick="goBack()">← Retour</button>
+    <span class="tag">01 — Épuisée</span>
+  </div>
+  <div class="progress-wrap"><div class="progress-bar" id="pb-epuisee"></div></div>
+
+  <div class="candle-scene">
+    <div class="flame-wrap"><div class="flame" id="flame"></div></div>
+    <div class="candle-body"></div>
+    <div class="candle-drip"></div>
+  </div>
+
+  <h2 class="screen-display">T'as<br><em>tenu.</em></h2>
+  <p class="screen-msg" id="msg-epuisee"></p>
+
+  <button class="btn-fluo" id="blow-btn" onclick="blowCandle()">Souffler →</button>
+  <div id="blow-msg" style="display:none; margin-top:1.5rem;">
+    <div class="sep"></div>
+    <p style="font-style:italic; color:var(--muted); font-size:.95rem; line-height:1.65;">"Tu peux souffler, je veille."</p>
+  </div>
+</div>
+
+<!-- ═══ SCREEN: MOOD DE MERDE ═══ -->
+<div class="screen" id="screen-merde">
+  <div class="screen-header">
+    <button class="back-btn" onclick="goBack()">← Retour</button>
+    <span class="tag">02 — Mood</span>
+  </div>
+  <div class="progress-wrap"><div class="progress-bar" id="pb-merde"></div></div>
+
+  <h2 class="screen-display">C'est<br><em>ok.</em></h2>
+  <p class="screen-msg" id="msg-merde"></p>
+
+  <div class="sep"></div>
+  <p style="font-size:.75rem; color:var(--muted); text-transform:uppercase; letter-spacing:.12em; margin-bottom:1rem;">T'as envie de dire un mot ?</p>
+  <a href="https://instagram.com/clem__jct" target="_blank" class="insta-link">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+    Instagram
+  </a>
+</div>
+
+<!-- ═══ SCREEN: BONNE HUMEUR ═══ -->
+<div class="screen" id="screen-bonne">
+  <div class="screen-header">
+    <button class="back-btn" onclick="goBack()">← Retour</button>
+    <span class="tag">03 — Bonne humeur</span>
+  </div>
+  <div class="progress-wrap"><div class="progress-bar" id="pb-bonne"></div></div>
+
+  <h2 class="screen-display">Voilà.<br><em>C'est ça.</em></h2>
+  <p class="screen-msg" id="msg-bonne"></p>
+
+  <div class="sep"></div>
+  <p style="font-size:.75rem; color:var(--muted); text-transform:uppercase; letter-spacing:.12em; margin-bottom:1rem;">Des fleurs pour de vrai ?</p>
+
+  <div class="flowers-row">
+    <button class="btn-fluo" onclick="showFlowersForm()">Oui →</button>
+    <button class="btn-no" id="btn-no" onmouseover="runAway(this)" ontouchstart="runAway(this)">Non</button>
+  </div>
+
+  <div class="form-fields" id="flowers-form">
+    <input type="text" placeholder="Ton prénom" />
+    <input type="text" placeholder="Ton adresse" />
+    <textarea placeholder="Un message (facultatif)"></textarea>
+    <button class="btn-fluo" style="width:100%;" onclick="flowersSubmit()">Envoyer →</button>
+  </div>
+  <p id="flowers-confirm" style="display:none; color:var(--fluo); margin-top:1rem; font-style:italic; font-family:'Barlow Condensed',sans-serif; font-size:1.2rem; font-weight:300;">Bien reçu. 🌸</p>
+</div>
+
+<!-- ═══ SCREEN: INSOMNIE ═══ -->
+<div class="screen" id="screen-insomnie">
+  <div class="screen-header">
+    <button class="back-btn" onclick="goBack()">← Retour</button>
+    <span class="tag">04 — Insomnie</span>
+  </div>
+  <div class="progress-wrap"><div class="progress-bar" id="pb-insomnie"></div></div>
+
+  <div class="time-display" id="live-time">--:--</div>
+  <p class="time-sub">En ce moment</p>
+
+  <h2 class="screen-display">Toi<br><em>aussi.</em></h2>
+  <p class="screen-msg" id="msg-insomnie"></p>
+
+  <div class="sep"></div>
+  <a href="https://instagram.com/clem__jct" target="_blank" class="insta-link">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+    M'écrire si t'arrives pas à dormir
+  </a>
+</div>
+
+<!-- ═══ SCREEN: JE PENSE À QUELQU'UN ═══ -->
+<div class="screen" id="screen-pense">
+  <div class="screen-header">
+    <button class="back-btn" onclick="goBack()">← Retour</button>
+    <span class="tag">05 — ???</span>
+  </div>
+  <div class="progress-wrap"><div class="progress-bar" id="pb-pense"></div></div>
+
+  <div class="photo-frame">
+    <img src="catflowers.jpg" alt="" onerror="this.parentElement.innerHTML='<div class=\'photo-placeholder\'>🤩</div>'">
+  </div>
+
+  <h2 class="screen-display">Awww.<br><em>Moi aussi.</em></h2>
+  <p class="screen-msg">Depuis un moment,<br>en fait.</p>
+</div>
+
+<!-- Floating layers -->
+<div class="flowers-container" id="flowers-rain"></div>
+<div class="stars-container" id="stars-rain"></div>
+
+<script>
+const messages = {
+  epuisee: [
+    "T'as tenu encore aujourd'hui. C'est pas rien.",
+    "Même fatiguée t'es impressionnante. Repose-toi.",
+    "Tu m'as assez impressionnée aujourd'hui, dors."
+  ],
+  merde: [
+    "T'as pas besoin de raison. C'est valide quand même.",
+    "Y'a des jours sans, écoute un peu de NF.",
+    "Les jours gris vont et s'en vont. En attendant je suis là."
+  ],
+  bonne: [
+    "Ah bah voilà. C'est cette tête-là que je préfère.",
+    "Happy Lucie = Happy me c'est Flocon qui écrit là.",
+    "Cause i'm happyyyyy chante alleeeez."
+  ],
+  insomnie: [
+    "Réflechis au conflit Afghano Soviétique ça berce tkt.",
+    "Y'a des nuits comme ça. T'es pas seule dedans.",
+    "Don't worry be happyyyy and sleep stp."
+  ]
+};
+
+function rand(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function show(mood) {
+  document.getElementById('landing').style.display = 'none';
+
+  if (messages[mood]) {
+    document.getElementById('msg-' + mood).textContent = rand(messages[mood]);
+  }
+
+  // progress bar
+  const pb = document.getElementById('pb-' + mood);
+  if (pb) { pb.style.width = '0%'; setTimeout(() => { pb.style.width = '100%'; }, 60); }
+
+  if (mood === 'epuisee') {
+    document.getElementById('flame').classList.remove('out');
+    document.getElementById('blow-btn').style.display = '';
+    document.getElementById('blow-msg').style.display = 'none';
+  }
+
+  if (mood === 'bonne') {
+    spawnFlowers();
+    document.getElementById('flowers-form').classList.remove('show');
+    document.getElementById('flowers-confirm').style.display = 'none';
+    resetNoBtn();
+  }
+
+  if (mood === 'insomnie') {
+    updateClock();
+    clockInterval = setInterval(updateClock, 1000);
+  }
+
+  if (mood === 'pense') spawnStars();
+
+  document.getElementById('screen-' + mood).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function goBack() {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('landing').style.display = '';
+  clearRain();
+  if (clockInterval) { clearInterval(clockInterval); clockInterval = null; }
+}
+
+// ── CANDLE
+function blowCandle() {
+  document.getElementById('flame').classList.add('out');
+  document.getElementById('blow-btn').style.display = 'none';
+  document.getElementById('blow-msg').style.display = 'block';
+  setTimeout(() => document.getElementById('flame').classList.remove('out'), 4000);
+}
+
+// ── CLOCK
+let clockInterval = null;
+function updateClock() {
+  const now = new Date();
+  const h = String(now.getHours()).padStart(2,'0');
+  const m = String(now.getMinutes()).padStart(2,'0');
+  document.getElementById('live-time').textContent = h + ':' + m;
+}
+
+// ── FLOWERS
+function spawnFlowers() {
+  const c = document.getElementById('flowers-rain');
+  c.innerHTML = '';
+  const p = ['🌸','🌺','🌹','🌷','✿'];
+  for (let i = 0; i < 16; i++) {
+    const el = document.createElement('div');
+    el.className = 'petal';
+    el.textContent = rand(p);
+    el.style.cssText = `left:${Math.random()*100}vw;font-size:${.9+Math.random()*.7}rem;animation-duration:${3+Math.random()*4}s;animation-delay:${Math.random()*3}s`;
+    c.appendChild(el);
+  }
+}
+
+// ── STARS
+function spawnStars() {
+  const c = document.getElementById('stars-rain');
+  c.innerHTML = '';
+  const s = ['✨','⭐','🌟','💫'];
+  for (let i = 0; i < 20; i++) {
+    const el = document.createElement('div');
+    el.className = 'star';
+    el.textContent = rand(s);
+    el.style.cssText = `left:${Math.random()*100}vw;font-size:${.7+Math.random()*.7}rem;animation-duration:${4+Math.random()*5}s;animation-delay:${Math.random()*4}s`;
+    c.appendChild(el);
+  }
+}
+
+function clearRain() {
+  document.getElementById('flowers-rain').innerHTML = '';
+  document.getElementById('stars-rain').innerHTML = '';
+}
+
+// ── NO BTN
+let noMoved = 0;
+function runAway(btn) {
+  noMoved++;
+  if (noMoved > 5) { btn.style.display = 'none'; return; }
+  const card = btn.closest('.screen');
+  const cw = card.offsetWidth;
+  const ch = card.offsetHeight;
+  btn.style.position = 'fixed';
+  btn.style.left = (20 + Math.random() * (Math.min(cw, window.innerWidth) - 120)) + 'px';
+  btn.style.top  = (80 + Math.random() * (window.innerHeight - 160)) + 'px';
+  btn.style.zIndex = 100;
+}
+
+function resetNoBtn() {
+  noMoved = 0;
+  const btn = document.getElementById('btn-no');
+  btn.style.position = ''; btn.style.left = ''; btn.style.top = ''; btn.style.display = '';
+}
+
+function showFlowersForm() {
+  document.getElementById('flowers-form').classList.add('show');
+}
+
+function flowersSubmit() {
+  document.getElementById('flowers-form').classList.remove('show');
+  document.getElementById('flowers-confirm').style.display = 'block';
+}
+</script>
+</body>
+</html>
